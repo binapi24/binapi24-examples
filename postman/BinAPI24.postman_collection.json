@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "BinAPI24",
+    "description": "# BinAPI24 - Credit Card BIN/IIN Lookup API\n\nThe BinAPI24 service provides comprehensive information about credit card Bank Identification Numbers (BIN) and Issuer Identification Numbers (IIN). This API allows developers to validate and retrieve detailed information about credit card issuers based on the first 6-8 digits of a credit card number.\n\n## What is a BIN/IIN?\n\nA Bank Identification Number (BIN) or Issuer Identification Number (IIN) is the numerical sequence that appears at the beginning of a credit/debit card number. Typically 6-8 digits long, these numbers identify the financial institution that issued the card and provide information about the card type, brand, and issuing country.\n\n## Use Cases\n\n- **Payment Processing**: Validate credit card types during checkout processes\n- **Fraud Prevention**: Identify potentially suspicious transactions based on issuing region\n- **Customer Experience**: Automatically display the correct card logo based on BIN\n- **Financial Analysis**: Categorize transactions by card type (credit/debit/prepaid)\n- **Geographic Intelligence**: Analyze customer payment methods by country or region\n\n## API Features\n\n- **Comprehensive Data**: Access detailed information about card issuers, including:\n  - Card brand (Visa, Mastercard, American Express, etc.)\n  - Card type (Credit, Debit, Prepaid)\n  - Card category (Platinum, Gold, Classic, etc.)\n  - Commercial card status\n  - Currency information\n  - Issuing bank details (name, website, phone)\n  - Country of issuance\n\n- **Data Updates**: An answer older than 30 days is re-checked the next time that BIN is looked up.\n- **Easy Integration**: Simple REST API with JSON responses\n- **Secure Communication**: All API requests are encrypted via HTTPS\n\n## Data Privacy\n\nA lookup needs only the first 6 to 8 digits of a card number. Everything after the first 8 digits is\ndropped before the lookup. Truncate on your side and no full card number ever reaches this API.\n\nThe URL of a request is kept in our request logs as it was sent. Put only the BIN in the path of a\nGET request, or use POST to keep card digits out of the URL.\n\n## Authentication\n\nBinAPI24 is sold through RapidAPI. Subscribe at https://rapidapi.com/binapi24/api/binapi241 (the Basic plan is free) and send two\nheaders with every request:\n\n- `X-RapidAPI-Key`: your RapidAPI key\n- `X-RapidAPI-Host`: `binapi241.p.rapidapi.com`\n\nThe gateway allows cross-origin (CORS) requests from any origin, but a key in a web page is a key anyone\ncan read: call the API from your server.\n\nThe same lookup is free to try by hand, without a key, at https://binapi24.com/ (one lookup per minute).\n",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-RapidAPI-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{rapidapi_key}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "rapidapi_key",
+      "value": "YOUR_RAPIDAPI_KEY"
+    }
+  ],
+  "item": [
+    {
+      "name": "Look up a BIN",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "binapi241.p.rapidapi.com"
+          }
+        ],
+        "url": {
+          "raw": "https://binapi241.p.rapidapi.com/bin-lookup/:bin",
+          "protocol": "https",
+          "host": [
+            "binapi241",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "bin-lookup",
+            ":bin"
+          ],
+          "variable": [
+            {
+              "key": "bin",
+              "value": "411111",
+              "description": "The BIN/IIN number to look up (minimum 6 digits)"
+            }
+          ]
+        },
+        "description": "Look up information about a Bank Identification Number (BIN) or \nIssuer Identification Number (IIN) using a GET request."
+      },
+      "response": [
+        {
+          "name": "Known BIN",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "binapi241.p.rapidapi.com"
+              }
+            ],
+            "url": {
+              "raw": "https://binapi241.p.rapidapi.com/bin-lookup/:bin",
+              "protocol": "https",
+              "host": [
+                "binapi241",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "bin-lookup",
+                ":bin"
+              ],
+              "variable": [
+                {
+                  "key": "bin",
+                  "value": "52294896",
+                  "description": "The BIN/IIN number to look up (minimum 6 digits)"
+                }
+              ]
+            },
+            "description": "Look up information about a Bank Identification Number (BIN) or \nIssuer Identification Number (IIN) using a GET request."
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"bin_number\": \"52294896\",\n  \"card_brand\": \"MASTERCARD\",\n  \"card_type\": \"CREDIT\",\n  \"card_category\": \"NEW WORLD\",\n  \"is_commercial\": false,\n  \"is_prepaid\": false,\n  \"currency_code\": \"GBP\",\n  \"country\": \"UNITED KINGDOM\",\n  \"country_code\": \"GB\",\n  \"bank\": \"SANTANDER UK PLC\",\n  \"bank_website\": \"http://www.santander.co.uk\",\n  \"bank_phone\": \"\",\n  \"is_valid\": true\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Look up a BIN (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "binapi241.p.rapidapi.com"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://binapi241.p.rapidapi.com/bin-lookup",
+          "protocol": "https",
+          "host": [
+            "binapi241",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "bin-lookup"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bin_number\": \"411111\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Look up information about a Bank Identification Number (BIN) or \nIssuer Identification Number (IIN)."
+      },
+      "response": [
+        {
+          "name": "Known BIN",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-RapidAPI-Host",
+                "value": "binapi241.p.rapidapi.com"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://binapi241.p.rapidapi.com/bin-lookup",
+              "protocol": "https",
+              "host": [
+                "binapi241",
+                "p",
+                "rapidapi",
+                "com"
+              ],
+              "path": [
+                "bin-lookup"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bin_number\": \"52294896\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Look up information about a Bank Identification Number (BIN) or \nIssuer Identification Number (IIN)."
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"bin_number\": \"52294896\",\n  \"card_brand\": \"MASTERCARD\",\n  \"card_type\": \"CREDIT\",\n  \"card_category\": \"NEW WORLD\",\n  \"is_commercial\": false,\n  \"is_prepaid\": false,\n  \"currency_code\": \"GBP\",\n  \"country\": \"UNITED KINGDOM\",\n  \"country_code\": \"GB\",\n  \"bank\": \"SANTANDER UK PLC\",\n  \"bank_website\": \"http://www.santander.co.uk\",\n  \"bank_phone\": \"\",\n  \"is_valid\": true\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    }
+  ]
+}
