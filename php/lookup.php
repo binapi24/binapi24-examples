@@ -19,7 +19,7 @@ function lookUpBin(string $bin, string $key): array
     $curl = curl_init('https://' . HOST . '/bin-lookup/' . $bin);
     curl_setopt_array($curl, [
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 5,
+        CURLOPT_TIMEOUT => 10,
         CURLOPT_HTTPHEADER => ['X-RapidAPI-Key: ' . $key, 'X-RapidAPI-Host: ' . HOST],
     ]);
     $body = curl_exec($curl);
