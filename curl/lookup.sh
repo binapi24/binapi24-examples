@@ -26,7 +26,7 @@ if [ "${#BIN}" -lt 6 ] || [ "${#BIN}" -gt 8 ]; then
   exit 2
 fi
 
-curl --silent --show-error --fail-with-body --max-time 5 \
+curl --silent --show-error --fail-with-body --max-time 10 \
   "https://$HOST/bin-lookup/$BIN" \
   -H "X-RapidAPI-Key: $KEY" \
   -H "X-RapidAPI-Host: $HOST"
