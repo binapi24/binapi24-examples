@@ -28,7 +28,7 @@ def look_up_bin(bin_number):
         headers={"X-RapidAPI-Key": KEY, "X-RapidAPI-Host": HOST, "User-Agent": "binapi24-example/1.0"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=5) as response:
+        with urllib.request.urlopen(request, timeout=10) as response:
             return json.load(response)
     except urllib.error.HTTPError as error:
         # 401: no key was sent. 403: check your key and your subscription. 429: your plan's limit is reached.
