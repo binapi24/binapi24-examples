@@ -12,7 +12,7 @@ async function lookUpBin(bin) {
   if (!/^\d{6,8}$/.test(bin)) throw new Error("Pass the first 6 to 8 digits of the card only");
   const response = await fetch(`https://${HOST}/bin-lookup/${bin}`, {
     headers: { "X-RapidAPI-Key": KEY, "X-RapidAPI-Host": HOST },
-    signal: AbortSignal.timeout(5000),
+    signal: AbortSignal.timeout(10_000),
   });
   // 401: no key was sent. 403: check your key and your subscription. 429: your plan's limit is reached.
   if (!response.ok) throw new Error(`BIN lookup answered ${response.status}: ${await response.text()}`);
