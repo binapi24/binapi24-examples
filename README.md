@@ -23,7 +23,7 @@ the placeholder `YOUR_RAPIDAPI_KEY`, and each example stops with "Set RAPIDAPI_K
 while the key is not set.
 
 To try a lookup by hand first, without a key, use the form at [binapi24.com](https://binapi24.com/)
-(one lookup per minute).
+(5 lookups in a row, 20 a day).
 
 ## Send the BIN, not the card number
 
@@ -87,19 +87,27 @@ curl https://binapi241.p.rapidapi.com/bin-lookup \
 | `bank` | string | Issuing bank |
 | `bank_website`, `bank_phone` | string | Issuer contact details; empty when unknown |
 | `is_valid` | boolean | `false` when the BIN is not recognised |
+| `ip_country_code` | string | Only when the request included `ip`. ISO 3166 alpha-2, or empty when unknown |
+| `ip_country` | string | Only when the request included `ip`. English name, in upper case, or empty when unknown |
+| `ip_matches_bin` | boolean or null | Only when the request included `ip`. `true` when the codes match, `false` when both are known and differ, `null` when either is unknown |
 
 A BIN that is not recognised still answers `200`, with `"is_valid": false` and the other fields
 empty, so one code path handles both.
+
+Pass `ip` (a query on GET, a field in the POST body) to add the three `ip_` fields. The POST keeps the
+address out of URLs and access logs, as it does card digits. Leave it out and
+the object is the one above. `null` is not a mismatch. A mismatch is common for VPNs, travellers and
+corporate cards, so treat it as a signal. [IP Geolocation by DB-IP](https://db-ip.com).
 
 ## Errors
 
 | Status | When |
 | --- | --- |
-| `400` | The body of a POST is not JSON or has no `bin_number` |
+| `400` | The BIN has fewer than 6 digits or contains other characters, the body of a POST is not JSON or has no string in `bin_number`, or `ip` was sent and is not one IP address; the `error` field says which |
 | `401` | No `X-RapidAPI-Key` header |
 | `403` | A key RapidAPI does not know, or one that is not subscribed to BinAPI24: check the key first, then your subscription |
 | `429` | Your plan's rate limit, or the monthly quota of the free Basic plan, is reached |
-| `500` | The BIN has fewer than 6 digits or contains other characters (the `error` field says which), or the lookup is unavailable for the moment: try again in a few minutes |
+| `500` | The lookup is unavailable for the moment; try again in a few minutes |
 
 ## OpenAPI and Postman
 
