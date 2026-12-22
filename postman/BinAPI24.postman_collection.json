@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "BinAPI24",
-    "description": "# BinAPI24 - Credit Card BIN/IIN Lookup API\n\nThe BinAPI24 service provides comprehensive information about credit card Bank Identification Numbers (BIN) and Issuer Identification Numbers (IIN). This API allows developers to validate and retrieve detailed information about credit card issuers based on the first 6-8 digits of a credit card number.\n\n## What is a BIN/IIN?\n\nA Bank Identification Number (BIN) or Issuer Identification Number (IIN) is the numerical sequence that appears at the beginning of a credit/debit card number. Typically 6-8 digits long, these numbers identify the financial institution that issued the card and provide information about the card type, brand, and issuing country.\n\n## Use Cases\n\n- **Payment Processing**: Validate credit card types during checkout processes\n- **Fraud Prevention**: Identify potentially suspicious transactions based on issuing region\n- **Customer Experience**: Automatically display the correct card logo based on BIN\n- **Financial Analysis**: Categorize transactions by card type (credit/debit/prepaid)\n- **Geographic Intelligence**: Analyze customer payment methods by country or region\n\n## API Features\n\n- **Comprehensive Data**: Access detailed information about card issuers, including:\n  - Card brand (Visa, Mastercard, American Express, etc.)\n  - Card type (Credit, Debit, Prepaid)\n  - Card category (Platinum, Gold, Classic, etc.)\n  - Commercial card status\n  - Currency information\n  - Issuing bank details (name, website, phone)\n  - Country of issuance\n\n- **Data Updates**: An answer older than 30 days is re-checked the next time that BIN is looked up.\n- **Easy Integration**: Simple REST API with JSON responses\n- **Secure Communication**: All API requests are encrypted via HTTPS\n\n## Data Privacy\n\nA lookup needs only the first 6 to 8 digits of a card number. Everything after the first 8 digits is\ndropped before the lookup. Truncate on your side and no full card number ever reaches this API.\n\nThe URL of a request is kept in our request logs as it was sent. Put only the BIN in the path of a\nGET request, or use POST to keep card digits out of the URL.\n\n## Authentication\n\nBinAPI24 is sold through RapidAPI. Subscribe at https://rapidapi.com/binapi24/api/binapi241 (the Basic plan is free) and send two\nheaders with every request:\n\n- `X-RapidAPI-Key`: your RapidAPI key\n- `X-RapidAPI-Host`: `binapi241.p.rapidapi.com`\n\nThe gateway allows cross-origin (CORS) requests from any origin, but a key in a web page is a key anyone\ncan read: call the API from your server.\n\nThe same lookup is free to try by hand, without a key, at https://binapi24.com/ (one lookup per minute).\n",
+    "description": "# BinAPI24 - Credit Card BIN/IIN Lookup API\n\nThe BinAPI24 service provides comprehensive information about credit card Bank Identification Numbers (BIN) and Issuer Identification Numbers (IIN). This API allows developers to validate and retrieve detailed information about credit card issuers based on the first 6-8 digits of a credit card number.\n\n## What is a BIN/IIN?\n\nA Bank Identification Number (BIN) or Issuer Identification Number (IIN) is the numerical sequence that appears at the beginning of a credit/debit card number. Typically 6-8 digits long, these numbers identify the financial institution that issued the card and provide information about the card type, brand, and issuing country.\n\n## Use Cases\n\n- **Payment Processing**: Validate credit card types during checkout processes\n- **Fraud Prevention**: Identify potentially suspicious transactions based on issuing region\n- **Customer Experience**: Automatically display the correct card logo based on BIN\n- **Financial Analysis**: Categorize transactions by card type (credit/debit/prepaid)\n- **Geographic Intelligence**: Analyze customer payment methods by country or region\n\n## API Features\n\n- **Comprehensive Data**: Access detailed information about card issuers, including:\n  - Card brand (Visa, Mastercard, American Express, etc.)\n  - Card type (Credit, Debit, Prepaid)\n  - Card category (Platinum, Gold, Classic, etc.)\n  - Commercial card status\n  - Currency information\n  - Issuing bank details (name, website, phone)\n  - Country of issuance\n\n- **Data Updates**: An answer older than 30 days is re-checked the next time that BIN is looked up.\n- **Easy Integration**: Simple REST API with JSON responses\n- **Secure Communication**: All API requests are encrypted via HTTPS\n\n## Data Privacy\n\nA lookup needs only the first 6 to 8 digits of a card number. Everything after the first 8 digits is\ndropped before the lookup. Truncate on your side and no full card number ever reaches this API.\n\nThe path of a request is kept in our request logs as it was sent, without the query string. Put only\nthe BIN in the path of a GET request, or use POST to keep card digits out of the URL.\n\nAn optional `ip` adds that address's country and whether it matches the card's country. The address\nis used for that answer only: it is not stored and not kept in our request logs. A mismatch is a\nsignal. VPNs, travellers and corporate cards make one common, and it is not proof of fraud.\n\n## Authentication\n\nBinAPI24 is sold through RapidAPI. Subscribe at https://rapidapi.com/binapi24/api/binapi241 (the Basic plan is free) and send two\nheaders with every request:\n\n- `X-RapidAPI-Key`: your RapidAPI key\n- `X-RapidAPI-Host`: `binapi241.p.rapidapi.com`\n\nThe gateway allows cross-origin (CORS) requests from any origin, but a key in a web page is a key anyone\ncan read: call the API from your server.\n\nThe same lookup is free to try by hand, without a key, at https://binapi24.com/ (5 lookups in a row, 20 a day).\n",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -60,6 +60,14 @@
               "value": "411111",
               "description": "The BIN/IIN number to look up (minimum 6 digits)"
             }
+          ],
+          "query": [
+            {
+              "key": "ip",
+              "value": "203.0.113.7",
+              "disabled": true,
+              "description": "Optional. One IPv4 or IPv6 address. When present, the response includes `ip_country_code`, `ip_country` and `ip_matches_bin`. An IPv4-mapped IPv6 address is read as its IPv4 address. A private, loopback, reserved or unassigned address is accepted and comes back with an unknown country. Omit the parameter for the response without these fields.\n"
+            }
           ]
         },
         "description": "Look up information about a Bank Identification Number (BIN) or \nIssuer Identification Number (IIN) using a GET request."
@@ -93,6 +101,14 @@
                   "key": "bin",
                   "value": "52294896",
                   "description": "The BIN/IIN number to look up (minimum 6 digits)"
+                }
+              ],
+              "query": [
+                {
+                  "key": "ip",
+                  "value": "203.0.113.7",
+                  "disabled": true,
+                  "description": "Optional. One IPv4 or IPv6 address. When present, the response includes `ip_country_code`, `ip_country` and `ip_matches_bin`. An IPv4-mapped IPv6 address is read as its IPv4 address. A private, loopback, reserved or unassigned address is accepted and comes back with an unknown country. Omit the parameter for the response without these fields.\n"
                 }
               ]
             },
