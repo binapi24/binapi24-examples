@@ -128,7 +128,6 @@ Longer examples, in Node.js and Python, on the RapidAPI listing:
 - Call the API from your server. The gateway allows cross-origin (CORS) requests from any origin, but a
   key in a web page is a key anyone can read.
 - One BIN per request; there is no batch endpoint.
-- An answer older than 30 days is re-checked the next time that BIN is looked up.
 - Issuers add, sell and retire BIN ranges all the time, so no BIN source is right for every card. Use
   the answer as a signal for routing, pricing and risk checks, not as proof of who holds the card.
 - Terms of use: [binapi24.com/terms](https://binapi24.com/terms). Support: support@binapi24.com.
